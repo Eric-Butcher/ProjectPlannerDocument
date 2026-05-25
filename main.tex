@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{pgffor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Project Planner}
+\lhead{\thepage}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{}{0em}{}
+
+\begin{document}
+
+% === Cover Page ===
+\begin{center}
+    \vspace*{2in}
+    {\Huge \textbf{10-Week Project Plan}}\\[2cm]
+
+    \begin{tabular}{rl}
+        \textbf{Project Name:} & \makebox[4in]{\hrulefill} \\[1cm]
+        \textbf{Project Lead(s):} & \makebox[4in]{\hrulefill} \\[1cm]
+        \textbf{Term:} & \makebox[4in]{\hrulefill} \\[1cm]
+        \textbf{Date:} & \makebox[4in]{\hrulefill} \\
+    \end{tabular}
+
+    \vfill
+\end{center}
+\newpage
+
+% === Pre-Project Status ===
+\section*{Pre-Project Summary}
+\noindent\textbf{Description of work completed so far:}
+\vspace{0.5cm}
+
+\noindent\framebox[\linewidth][l]{\parbox[t]{0.95\linewidth}{\vspace{5in}}}
+
+\newpage
+
+% === Inventory Page ===
+\section*{Current Inventory of Parts}
+\vspace{0.25cm}
+
+% \noindent\framebox[\linewidth][l]{\parbox[t]{0.95\linewidth}{\vspace{5in}}}
+
+\begin{longtable}{|p{8cm}|p{2.5cm}|p{2cm}|p{2cm}|}
+    \hline
+    \textbf{Name} & \textbf{Encoding Number} & \textbf{Quantity} & \textbf{Stock Available} \\
+    \hline
+    \multicolumn{4}{c}{}\\
+    \hline
+    \multicolumn{4}{c}{}\\
+    \hline
+    \multicolumn{4}{c}{}\\
+    \hline
+\end{longtable}
+
+\newpage
+
+% === Final Goal ===
+\section*{Desired End State (Week 10 Goal)}
+\noindent\textbf{Describe what the project should look like or accomplish by the end of week 10:}
+
+\vspace{0.5cm}
+\noindent\framebox[\linewidth][l]{\parbox[t]{0.95\linewidth}{\vspace{5in}}}
+
+\newpage
+
+% === Weekly Pages ===
+\newcommand{\weeklypage}[1]{
+    \section*{Week #1 Plan}
+
+    \subsection*{Goal for This Week}
+    \noindent\framebox[\linewidth][l]{\parbox[t]{0.95\linewidth}{\vspace{1.5in}}}
+
+    \subsection*{Individual Tasks}
+    \begin{longtable}{|p{6cm}|p{2cm}|p{3.5cm}|p{3cm}|p{1.5cm}|}
+        \hline
+        \textbf{Task} & \textbf{Est. Time} & \textbf{Work Location(s)} & \textbf{Difficulty (1–5)} \\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        \multicolumn{5}{c}{}\\
+        \hline
+        % \foreach \i in {1,...,2} {
+        %     \multicolumn{5}{c}{}\\
+        %     \hline
+        % }
+    \end{longtable}
+
+    \subsection*{Parts Needed for Tasks}
+    \noindent\framebox[\linewidth][l]{\parbox[t]{0.95\linewidth}{\vspace{1.5in}}}
+    
+    \newpage
+}
+
+% Generate 10 weekly pages
+\foreach \x in {1,...,10} {
+    \renewcommand{\thesection}{Week \x}
+    \weeklypage{\x}
+}
+
+\end{document}
